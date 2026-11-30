@@ -47,11 +47,12 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .prog{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft);white-space:nowrap;font-size:clamp(17px,1.2vw,22px)}
 .dots{display:flex;gap:5px}.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
 .dot.cur{border-color:var(--blue)}.dot.ok{background:var(--green);border-color:var(--green)}.dot.no{background:var(--red);border-color:var(--red)}.dot.fix{background:#f2a516;border-color:#f2a516}
-/* тетрадный лист: узкая линейка (рабочая строка + межстрочье 1:2), красные поля */
+/* тетрадный лист: узкая линейка (рабочая строка + межстрочье 1:2); поля с внешней стороны — справа:
+   строку дописываем до красной черты, на поля не заходим — здесь и переносим слово */
 .page{position:relative;background-color:var(--paper);border-radius:6px 16px 16px 6px;box-shadow:0 2px 0 #cdd8ea,0 10px 24px rgba(20,40,90,.14);
  background-image:linear-gradient(to bottom,transparent calc(var(--P) - 2px - var(--xh)),var(--rule) calc(var(--P) - 2px - var(--xh)),var(--rule) calc(var(--P) - var(--xh)),transparent calc(var(--P) - var(--xh)),transparent calc(var(--P) - 2px),var(--rule) calc(var(--P) - 2px));
- background-size:100% var(--P);padding:0 10px 0 calc(var(--mg,64px) + 16px);overflow:hidden;color:var(--pen)}
-.page::before{content:"";position:absolute;top:0;bottom:0;left:var(--mg,64px);width:2px;background:var(--margin)}
+ background-size:100% var(--P);padding:0 calc(var(--mg,64px) + 2px) 0 18px;overflow:hidden;color:var(--pen)}
+.page::before{content:"";position:absolute;top:0;bottom:0;right:var(--mg,64px);width:2px;background:var(--margin)}
 .page::after{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.07),transparent)}
 #s0{display:none}
 .ln,.card,.mnote{-webkit-text-stroke:.011em currentColor}.stamp{-webkit-text-stroke:0}
@@ -65,7 +66,6 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .sc{display:inline-flex;align-items:flex-start;white-space:nowrap}.sc>*{flex:none}
 .hy{display:inline-block;position:relative;width:.34em;height:var(--F)}.hy::after{content:"";position:absolute;left:.06em;width:.22em;top:calc(var(--b) - var(--xh)*.52);height:max(4px,.045em);border-radius:3px;background:var(--pen)}
 .hy.ok::after{background:var(--ok)}.hy.bad::after{background:var(--bad)}
-.sl.full::after{content:"";position:absolute;right:-2px;top:calc(var(--P) - 2px - var(--xh)*2.3);height:calc(var(--xh)*2.6);border-right:3px dashed var(--margin)}
 .new{animation:write .6s ease-out}@keyframes write{from{opacity:0;transform:translateX(-.3em)}}
 .ctr>*,.rgt>*{flex:none}
 .num{font-size:.7em;color:var(--pen);margin-right:.25em;display:inline-block}
@@ -106,7 +106,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .rule small{display:block;font-size:15px;color:var(--soft);font-weight:700}
 .stars{display:flex;gap:6px}.stars svg{width:44px;height:44px}
 @media(max-width:1500px){.cover{gap:10px 12px;padding:10px max(2vw,12px)}.label{padding:6px 14px}.label h1{font-size:26px}.label p{display:none}.tab{padding:8px 9px;font-size:15px}select{max-width:210px}.topic{gap:6px}}
-@media(max-width:600px){.page{--mg:30px;padding-right:8px}.prompt{font-size:18px}.icons{margin-left:0}.tab{padding:8px 10px}}
+@media(max-width:600px){.page{--mg:30px;padding-left:8px}.prompt{font-size:18px}.icons{margin-left:0}.tab{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.gap.bad,.new{animation:none}.rule{transition:none}}
 
 /* ---------- квест ---------- */
@@ -125,7 +125,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .stamp{position:absolute;right:-.2em;top:-.1em;font:900 .32em/1 Nunito,sans-serif;color:#0f8a45;border:.12em solid #0f8a45;border-radius:50%;padding:.55em .35em;transform:rotate(-14deg);background:rgba(255,255,255,.75);animation:stampIn .35s ease-out}
 .pstamp{position:absolute;right:5%;bottom:12%;font:900 clamp(22px,2vw,40px)/1.1 Nunito,sans-serif;color:#0f8a45;border:4px solid #0f8a45;border-radius:14px;padding:6px 12px;transform:rotate(-8deg);background:rgba(255,255,255,.8);animation:stampIn .35s ease-out;z-index:3;text-align:center}
 @keyframes stampIn{from{opacity:0;scale:2.2}}
-.mnote{position:absolute;left:calc(var(--mg,64px)/2);transform:translateX(-50%);font:400 calc(var(--F)*.8)/1 "Propisi",cursive;color:var(--margin);z-index:2;animation:stampIn .3s}
+.mnote{position:absolute;right:calc(var(--mg,64px)/2);transform:translateX(50%);font:400 calc(var(--F)*.8)/1 "Propisi",cursive;color:var(--margin);z-index:2;animation:stampIn .3s}
 .tw{display:inline-block;position:relative;height:var(--F);border-radius:.1em}
 .tw.lh{background:rgba(255,214,60,.45)}.tw.ld{background:rgba(90,170,255,.25)}
 .arc{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
@@ -142,7 +142,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .fw{text-decoration:underline wavy var(--bad);text-decoration-thickness:max(2px,.03em);text-underline-offset:.15em}
 .mine{background:rgba(19,162,86,.16);border-radius:.12em;box-shadow:0 max(3px,.03em) 0 rgba(19,162,86,.55)}
 .card.tried{opacity:.45;pointer-events:none}
-.tnote{position:absolute;left:calc(var(--mg,64px) + 14px);right:12px;top:calc(var(--P) * 2.12);font:400 calc(var(--F)*.4)/1.05 "Propisi",cursive;color:#d0263c;z-index:2;animation:write .5s ease-out}
+.tnote{position:absolute;left:18px;right:calc(var(--mg,64px) + 12px);top:calc(var(--P) * 2.12);font:400 calc(var(--F)*.4)/1.05 "Propisi",cursive;color:#d0263c;z-index:2;animation:write .5s ease-out}
 .btn.eraser{display:inline-flex;align-items:center;gap:8px;border-color:#f3a3b3;background:#fff0f3}
 .btn.eraser[aria-pressed=true]{background:#ffc9d4;border-color:var(--bad);box-shadow:0 0 0 3px rgba(232,54,79,.25)}
 body.erasing .er{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 24 24'%3E%3Cpath d='M3 15l8.5-8.5a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L11 19H7z' fill='%23ffb3c1' stroke='%231d2a4a' stroke-width='1.6'/%3E%3C/svg%3E") 6 28,pointer;outline:3px dashed var(--amber);outline-offset:3px;border-radius:.1em}
@@ -372,7 +372,7 @@ const SENT = {
 суббота:'Наконец {наступила|что_сделала} <долгожданная|суббота|какая> [суббота|что].', аллея:'Через весь парк {тянется|что_делает} <тенистая|аллея|какая> [аллея|что].', Алла:'<Лучше|рисует|как> всех в нашем классе {рисует|что_делает} [Алла|кто].',
 теннис:'Мой старший [брат|кто] {любит|что_делает} <настольный|теннис|какой> теннис.', хоккей:'<Зимой|играют|когда> [мальчишки|кто] {играют|что_делают} во дворе в хоккей.', коллекция:'У Димы за год {собралась|что_сделала} <большая|коллекция|какая> [коллекция|что].',
 программа:'Вечером по радио {начнётся|что_сделает} <интересная|программа|какая> [программа|что].', пассажир:'В автобус на остановке {вошёл|что_сделал} <новый|пассажир|какой> [пассажир|кто].', аппетит:'После прогулки {появился|что_сделал} <отличный|аппетит|какой> [аппетит|что].',
-тоннель:'[Поезд|что] быстро {въехал|что_сделал} в <тёмный|тоннель|какой> тоннель.', русский:'Мой младший [брат|кто] <усердно|изучает|как> {изучает|что_делает} русский.', Россия:'Наша <огромная|страна|какая> [страна|что] {называется|что_делает} Россия.',
+тоннель:'[Поезд|что] быстро {въехал|что_сделал} в <тёмный|тоннель|какой> тоннель.', русский:'Наш родной и самый любимый язык — русский.', Россия:'Наша <огромная|страна|какая> [страна|что] {называется|что_делает} Россия.',
 масса:'В миске у мамы {лежит|что_делает} <липкая|масса|какая> [масса|что].', жужжит:'Над душистым цветком [пчела|кто] <весело|жужжит|как> {жужжит|что_делает}.', кассир:'В нашем магазине {работает|что_делает} <вежливый|кассир|какой> [кассир|кто].',
 сумма:'В копилке у Пети {набралась|что_сделала} <большая|сумма|какая> [сумма|что].', Кирилл:'Во двор с мячом {выбежал|что_сделал} <весёлый|Кирилл|какой> [Кирилл|кто].',
 черепаха:'По тёплому песку <медленно|ползёт|как> {ползёт|что_делает} [черепаха|кто].', кукуруза:'На большом поле {выросла|что_сделала} <высокая|кукуруза|какая> [кукуруза|что].', земляника:'На солнечной полянке {созрела|что_сделала} <душистая|земляника|какая> [земляника|что].',
@@ -554,12 +554,13 @@ function measure(t) {
   if (!meas) { meas = document.createElement('span'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:400 100px/100px Propisi;left:-9999px;top:0'; document.body.appendChild(meas); }
   meas.textContent = t; return meas.getBoundingClientRect().width;
 }
-/* сколько места оставить в конце строки: часть слова с чёрточкой помещается, всё слово — нет */
+/* сколько места осталось до полей: часть слова с чёрточкой помещается, всё слово — нет.
+   Чёрточка переноса стоит у самой красной черты полей, на поля слово не заходит */
 function roomOf(w) {
-  const st = S.sent, lp = longestPart(w), T = S.tasks[S.i];
-  /* «Найди ошибку»: места хватает и для ошибки, и для исправления — предложение не сдвигается */
-  if (S.mode === 'err' && T && T.g !== undefined) return Math.max(measure(w.slice(0, T.g)), lp ? measure(lp) : 0) + HY + 6;
-  if (st.state === 'err') return measure(w.slice(0, st.g)) + HY + 6;
+  const st = S.sent, lp = longestPart(w), T = S.tasks[S.i], part = g => measure(w.slice(0, g)) + HY + 6;
+  /* «Найди ошибку»: перенос ученика доходит до полей; места хватает и для исправления — предложение не сдвигается */
+  if (S.mode === 'err' && T && T.g !== undefined) return Math.max(part(T.g), !T.good && canMove(w) ? part(fixGap(w, T.g)) : 0);
+  if (st.state === 'err') return Math.max(part(st.g), lp ? measure(lp) + HY + 6 : 0);
   return lp ? measure(lp) + HY + 6 : 0.6 * measure(w);
 }
 /* ближайшее к ошибке место, где переносить можно */
@@ -608,7 +609,7 @@ function fit() {
   root.style.setProperty('--F', '100px');
   const probe = document.createElement('span'); probe.style.cssText = 'font:400 100px/100px Propisi;position:absolute;visibility:hidden'; probe.innerHTML = 'о<i style="display:inline-block;width:0;height:0;vertical-align:baseline"></i>';
   pg.appendChild(probe); const b100 = probe.lastChild.offsetTop; probe.remove();
-  const cs = getComputedStyle(pg), avail = pg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+  const cs = getComputedStyle(pg), avail = pg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
   let need = 1;
   ['#r1', '#r2'].forEach(q => { const el = $(q); if (el.children.length) need = Math.max(need, [...el.children].filter(c => !c.classList.contains('cards')).reduce((a, c) => a + c.getBoundingClientRect().width, 0) + 60); });
   const hh = $('#helper').hidden ? 0 : $('#helper').offsetHeight + 12;
@@ -688,7 +689,7 @@ function finish(ok, keys, ans, rule) {
   else if (fixed) S.res[S.i] = 'fix';
   beep(ok);
   const rs = [...new Set(keys)].map(k => MSG[k] || XMSG[k]).filter(Boolean);
-  $('#fb').innerHTML = `<span class="badge ${ok ? 'ok' : 'no'}">${fixed ? 'Верно! Ошибка исправлена' : ok ? 'Верно!' : S.tried ? 'Запомни ответ' : 'Подумай ещё'}</span>` + (rs.length ? `<ul>${rs.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + ans;
+  $('#fb').innerHTML = `<span class="badge ${ok ? 'ok' : 'no'}">${fixed ? 'Верно! Ошибка исправлена' : ok ? 'Верно!' : S.tried ? 'Запомни ответ' : 'Неверно. Запомни!'}</span>` + (rs.length ? `<ul>${rs.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + ans;
   hl(rs.length ? rs[0][1] : rule || 0);
   $('#actions').innerHTML = `<button class="btn main" id="next">${S.i + 1 < N ? 'Дальше' : 'Итог'}</button>`;
   $('#dots').children[S.i].className = 'dot ' + (fixed ? 'fix' : ok ? 'ok' : 'no');
@@ -855,7 +856,7 @@ function renderQuest() {
     $('#prompt').textContent = 'Шаг 1. Слово не помещается на строке! Найди карточку с правильным переносом.';
     $('#r1').innerHTML = cardsHTML();
     $('#actions').innerHTML = q.solved ? `<button class="btn main qgo" id="qstep2">Шаг 2: найди грамматическую основу</button>` : eraserBtn();
-    if (q.wrong !== null) $('#page').insertAdjacentHTML('beforeend', `<span class="mnote" style="top:calc(var(--P) * 2.1)">!</span><div class="tnote">${esc(q.wmsg)}</div>`);
+    if (q.wrong !== null) $('#page').insertAdjacentHTML('beforeend', `<span class="mnote" style="top:calc(var(--P) - 2px - var(--b) * .8)">!</span><div class="tnote">${esc(q.wmsg)}</div>`);
   }
   if (q.stage === 'basis') {
     $('#prompt').textContent = 'Шаг 2. Найди грамматическую основу: подлежащее подчеркни одной чертой, сказуемое — двумя.';
@@ -918,13 +919,13 @@ function qWord(i) {
   if (PREP.has(tok.toLowerCase())) return wrong(`Стоп! «${tok}» — это предлог. Предлог не бывает членом предложения. Сотри черту ластиком и спроси: ${q.pencil === 's' ? sq : pq}?`);
   if (q.pencil === 's') {
     if (i === si) { q.u.s = i; beep(true); say(`Верно! ${cap(sq)}? — ${tok}. Это подлежащее: оно показывает, о ком или о чём говорится в предложении.`, 'good'); }
-    else return wrong(i === pi ? `Стоп! «${tok}» обозначает действие и отвечает на вопрос «${pq}?» — это сказуемое. Сотри черту ластиком и найди подлежащее: ${sq}?`
-      : qi && qi !== sq ? `Стоп! «${tok}» отвечает на вопрос «${qi}?», но само ничего не делает. Кто или что совершает действие? Сотри черту ластиком и спроси: ${sq}?`
+    else return wrong(i === pi ? `Стоп! «${tok}» отвечает на вопрос «${pq}?» — это сказуемое. Сотри черту ластиком и найди подлежащее: о ком или о чём говорится в предложении? Спроси: ${sq}?`
+      : qi && qi !== sq ? `Стоп! «${tok}» отвечает на вопрос «${qi}?» — это второстепенный член предложения. Сотри черту ластиком и найди, о ком или о чём говорится в предложении. Спроси: ${sq}?`
       : `Стоп! «${tok}» — не главный член предложения. Подлежащее показывает, о ком или о чём говорится. Сотри черту ластиком и спроси: ${sq}?`);
   } else {
     if (i === pi) { q.u.p = i; beep(true); say(`Верно! ${cap(pq)}? — ${tok}. Это сказуемое: оно показывает, что говорится о подлежащем.`, 'good'); }
-    else return wrong(i === si ? `Стоп! «${tok}» отвечает на вопрос «${sq}?» — это подлежащее. А какое действие? Сотри черту ластиком и спроси: ${pq}?`
-      : qi ? `Стоп! «${tok}» отвечает на вопрос «${qi}?», но само ничего не делает. Кто совершает действие? Сотри черту ластиком и найди сказуемое: ${pq}?`
+    else return wrong(i === si ? `Стоп! «${tok}» отвечает на вопрос «${sq}?» — это подлежащее. Сотри черту ластиком и найди, что говорится о подлежащем. Спроси: ${pq}?`
+      : qi ? `Стоп! «${tok}» отвечает на вопрос «${qi}?» — это второстепенный член предложения. Сотри черту ластиком и найди, что говорится о подлежащем. Спроси: ${pq}?`
       : `Стоп! «${tok}» — не сказуемое. Сказуемое показывает, что говорится о подлежащем, и отвечает на вопрос «${pq}?». Сотри черту ластиком.`);
   }
   if (q.u.s !== null && q.u.p !== null) {
@@ -1059,7 +1060,7 @@ document.addEventListener('click', e => {
     if (b.dataset.rq !== undefined) return qRod(+b.dataset.rq);
     if (b.id === 'qstep3') return startLink();
     if (b.id === 'qerase') { S.q.erasing = !S.q.erasing; b.setAttribute('aria-pressed', S.q.erasing); document.body.classList.toggle('erasing', S.q.erasing); return say(S.q.erasing ? 'Ластик в руке! Нажми на ошибку, чтобы стереть её.' : 'Ластик положили.'); }
-    if (b.dataset.pen) { S.q.pencil = b.dataset.pen; document.querySelectorAll('.pen').forEach(x => x.setAttribute('aria-pressed', x.dataset.pen === S.q.pencil)); return say(S.q.pencil === 's' ? 'Карандаш «Подлежащее»: нажми на слово, которое отвечает на вопрос кто? или что?' : 'Карандаш «Сказуемое»: нажми на слово, которое обозначает действие.'); }
+    if (b.dataset.pen) { S.q.pencil = b.dataset.pen; document.querySelectorAll('.pen').forEach(x => x.setAttribute('aria-pressed', x.dataset.pen === S.q.pencil)); return say(S.q.pencil === 's' ? 'Карандаш «Подлежащее»: нажми на слово, которое показывает, о ком или о чём говорится в предложении. Оно отвечает на вопрос кто? или что?' : 'Карандаш «Сказуемое»: нажми на слово, которое показывает, что говорится о подлежащем. Оно отвечает на вопрос что делает? или что сделал?'); }
     if (b.id === 'qstep2') { S.q.stage = 'basis'; renderQuest(); return say('Возьми карандаш и подчеркни главные члены предложения: подлежащее и сказуемое.'); }
     if (b.id === 'qnextw') { if (S.q.k + 1 < QN) { S.q.k++; initWord(); } else startFinal(); return; }
     if (b.id === 'qwin') { S.q.stage = 'win'; renderQuest(); return; }
