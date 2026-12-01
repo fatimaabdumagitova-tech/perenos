@@ -136,6 +136,17 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .tw{display:inline-block;position:relative;height:var(--F);border-radius:.1em}
 .tw.lh{background:rgba(255,214,60,.45)}.tw.ld{background:rgba(90,170,255,.25)}
 .arc{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+/* мн. ч. -> ед. ч.: слово «вылетает» из предложения и превращается в форму одного предмета */
+.sgnote{position:absolute;left:0;right:0;border:0;padding:0;margin:0;background:none;display:flex;justify-content:center;align-items:flex-start;cursor:pointer;z-index:2;font-family:Propisi,cursive;color:var(--pen);white-space:nowrap}
+.sgnote .sgin{display:inline-block;white-space:nowrap;flex:none}
+.sgnote .sgw,.sgfly{display:inline-block;font-weight:400;font-family:Propisi,cursive;color:var(--pen);-webkit-text-stroke:.026em currentColor}
+.sgnote .sgw.one{color:#0f8a45}
+.sgnote .sgl{display:inline-block;font-size:.5em;line-height:1;margin:0 .2em 0 .25em;color:#2d3a5c;-webkit-text-stroke:.02em currentColor}
+.sgnote .sga{display:inline-block;font-family:Nunito,sans-serif;font-weight:900;font-size:.75em;line-height:1;margin:0 .4em;color:#e08a00}
+.sgnote.hid .sgw,.sgnote.hid .sgl,.sgnote.hid .sga{visibility:hidden}
+.sgfly{position:absolute;left:0;top:0;transform-origin:0 0;z-index:5;pointer-events:none;white-space:nowrap;text-shadow:0 0 .12em #fff3b0,0 0 .25em #ffd23f}
+.sgfly .old{display:inline-block;color:#e8364f}
+.sgfly .new{display:inline-block;color:#0f8a45}
 .pick .tw{cursor:pointer}.pick .tw:hover{background:rgba(255,214,60,.35)}
 .word.tw{display:inline-flex}
 .tw.u1::after,.tw.u2::after{content:"";position:absolute;left:0;right:0;top:calc(var(--b) + .1em);height:max(3px,.035em);background:#3d4a66;border-radius:3px;transform-origin:left;animation:draw .45s ease-out}
@@ -836,7 +847,7 @@ function fit() {
     if (S.q.stage === 'final') { const sum = S.q.order.reduce((a, t) => a + measure(t) / 100 + 1.05, 0), L = Math.max(...S.q.order.map(t => measure(t))); cf = Math.min(F * 0.62, 1.8 * avail / sum, avail * 0.9 / (L / 100 + 1)); }
     if (S.q.stage === 'link') { const os = S.q.rphase ? (S.q.ropts || []).map(c => ROD[c.g].h) : (S.q.lopts || []).map(c => c.q + '?'), L = Math.max(100, ...os.map(t => measure(t))); cf = Math.min(F, avail * 0.9 / (3 * (L / 100 + 0.95))); }
     pg.style.setProperty('--cf', cf + 'px');
-    drawArc();
+    drawArc(); drawSg();
   }
   document.querySelectorAll('.ctr>span').forEach(x => { x.style.transform = ''; const q = avail / x.getBoundingClientRect().width; x.style.transform = `translateY(${P - 2 - b}px)` + (q < 1 ? ` scale(${q})` : ''); });
   fillPage();
@@ -898,7 +909,7 @@ const rows = (a, b) => { $('#r1').innerHTML = a || ''; $('#r2').innerHTML = b ||
 function render() {
   if (S.mode === 'quest') return renderQuest();
   $('#helper').hidden = true; document.body.classList.remove('erasing');
-  $('#page').querySelectorAll('.pstamp,.mnote,.tnote,.arc').forEach(e => e.remove());
+  $('#page').querySelectorAll('.pstamp,.mnote,.tnote,.arc,.sgnote,.sgfly').forEach(e => e.remove());
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.m === S.mode));
   $('#count').textContent = S.done ? '' : `${S.i + 1} из ${N}`;
   $('#dots').innerHTML = S.tasks.map((_, k) => `<span class="dot ${S.res[k] === true ? 'ok' : S.res[k] === 'fix' ? 'fix' : S.res[k] === false ? 'no' : k === S.i && !S.done ? 'cur' : ''}"></span>`).join('');
@@ -1238,7 +1249,7 @@ function startQuest() {
 }
 function initWord() {
   const q = S.q, w = q.words[q.k];
-  Object.assign(q, { stage: 'cards', cards: pickCards(w), first: true, solved: false, u: { s: null, p: null }, pencil: null, bfirst: true, gOk: null, lk: linkOf(w), rod: rodOf(w), rphase: false, ropts: null, rwrong: null, lopts: null, lfirst: true, ldone: false, wrong: null, wmsg: '', bad: null, lwrong: null, fwrong: null, erasing: false });
+  Object.assign(q, { stage: 'cards', cards: pickCards(w), first: true, solved: false, u: { s: null, p: null }, pencil: null, bfirst: true, gOk: null, lk: linkOf(w), rod: rodOf(w), rphase: false, ropts: null, rwrong: null, sgShown: false, sgRun: 0, sgPlaying: false, lopts: null, lfirst: true, ldone: false, wrong: null, wmsg: '', bad: null, lwrong: null, fwrong: null, erasing: false });
   S.tasks = [{ w }]; S.i = 0; sentence('ghost');
   renderQuest(); say('Слово не помещается на строке! Помоги его перенести: какая карточка правильная?');
 }
@@ -1259,7 +1270,7 @@ function renderQuest() {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.m === 'quest'));
   $('#dots').innerHTML = qDots();
   $('#count').textContent = q.stage === 'win' ? '' : q.k < QN ? `Слово ${q.k + 1} из ${QN}` : 'Финал';
-  hl(0); $('#page').querySelectorAll('.pstamp,.mnote,.tnote,.arc').forEach(e => e.remove());
+  hl(0); $('#page').querySelectorAll('.pstamp,.mnote,.tnote,.arc,.sgnote,.sgfly').forEach(e => e.remove());
   document.body.classList.toggle('erasing', !!q.erasing);
   rows();
   if (q.stage === 'cards') {
@@ -1276,8 +1287,10 @@ function renderQuest() {
   }
   if (q.stage === 'link') {
     S.sent = { state: 'split', g: q.gOk, words: true };
-    if (q.rphase) {
-      $('#prompt').textContent = `Шаг 3. Связь слов. Сначала определи род слова «${lw(gram(q.words[q.k]), q.lk.hi)}»: подставь слова-помощники он, мой — она, моя — оно, моё.`;
+    if (q.rphase && q.rod.pl && !q.sgShown) {
+      $('#prompt').textContent = `Шаг 3. Связь слов. Слово «${lw(gram(q.words[q.k]), q.lk.hi)}» обозначает много предметов: оно во множественном числе. Чтобы узнать род, поставим его в единственное число.`;
+    } else if (q.rphase) {
+      $('#prompt').textContent = `Шаг 3. Связь слов. Определи род слова «${q.rod.pl ? q.rod.sg : lw(gram(q.words[q.k]), q.lk.hi)}»: подставь слова-помощники он, мой — она, моя — оно, моё.`;
       $('#r1').innerHTML = `<div class="cards">${q.ropts.map((c, i) => `<button class="card ${c.st || ''}${c.st === 'bad' ? ' er' : ''}" data-rq="${i}"><span class="cl">${esc(ROD[c.g].h)}</span></button>`).join('')}</div>`;
     } else {
       { const T = gram(q.words[q.k]); $('#prompt').textContent = `Шаг 3. Связь слов: задай вопрос от слова «${lw(T, q.lk.hi)}» к слову «${lw(T, q.lk.di)}». Выбери карточку с вопросом.`; }
@@ -1359,8 +1372,8 @@ function startLink() {
     /* сначала род главного слова — по словам-помощникам */
     q.rphase = true; q.ropts = shuffle(['м', 'ж', 'ср'].map(g => ({ g, ok: g === q.rod.g })));
     renderQuest();
-    return say(q.rod.pl ? `Слово «${d}» поясняет слово «${h}». Сначала определи род. «${h}» — это много предметов. Назови один: «${q.rod.sg}». Какие слова-помощники подходят?`
-      : `Слово «${d}» поясняет слово «${h}». Сначала определи род слова «${h}»: какие слова-помощники к нему подходят?`);
+    if (q.rod.pl) { say(`Слово «${d}» поясняет слово «${h}». Сначала узнаем род слова «${h}». Это много предметов, а род узнают по одному предмету. Смотри: ставим слово в единственное число!`); return sgPlay(true); }
+    return say(`Слово «${d}» поясняет слово «${h}». Сначала определи род слова «${h}»: какие слова-помощники к нему подходят?`);
   }
   renderQuest();
   say(`Слово «${d}» поясняет слово «${h}». Задай вопрос от слова «${h}» к слову «${d}». Какой вопрос подходит?`);
@@ -1370,7 +1383,7 @@ function qRod(i) {
   if (q.rwrong !== null) return needErase();
   if (c.ok) {
     q.rphase = false; beep(true); renderQuest();
-    say(`Верно! ${cap(ROD[r.g].h)} ${r.sg} — ${ROD[r.g].n} род (${ROD[r.g].l}).${r.pl ? ` А «${h}» — множественное число (мн. ч.).` : ''} Теперь задай вопрос от слова «${h}» к слову «${d}».`, 'good');
+    say(`Верно! ${cap(ROD[r.g].h)} ${r.sg} — ${ROD[r.g].n} род (${ROD[r.g].l}).${r.pl ? ` Значит, и слово «${h}» ${ROD[r.g].w} рода, только оно во множественном числе (мн. ч.).` : ''} Теперь задай вопрос от слова «${h}» к слову «${d}».`, 'good');
   } else {
     q.lfirst = false; c.st = 'bad'; q.rwrong = i; beep(false); renderQuest();
     say(`Проверь: «${ROD[c.g].p} ${r.sg}» — так не говорят. Сотри ошибку ластиком и подставь другие слова-помощники!`, 'bad');
@@ -1387,6 +1400,103 @@ function qLink(i) {
     q.lfirst = false; c.st = 'bad'; q.lwrong = i; beep(false); renderQuest(); say(`Проверь: «${h} (${c.q}?) ${d}» — так не говорят.${q.rod ? ` Вспомни: «${h}» — ${q.rod.pl ? 'мн. ч.' : ROD[q.rod.g].l}.` : ''} Сотри вопрос ластиком и выбери другой!`, 'bad');
   }
 }
+/* звуки превращения: «вжух» и «бульк» — без звуковых файлов */
+function sfx(kind) {
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime, d = kind === 'whoosh' ? 0.45 : 0.22;
+    o.type = 'sine';
+    if (kind === 'whoosh') { o.frequency.setValueAtTime(260, t0); o.frequency.exponentialRampToValueAtTime(1100, t0 + d); }
+    else { o.frequency.setValueAtTime(620, t0); o.frequency.exponentialRampToValueAtTime(180, t0 + d); }
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(kind === 'whoosh' ? 0.12 : 0.22, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + d + 0.05);
+  } catch (e) {}
+}
+/* мн. ч. -> ед. ч.: на пустой строке под предложением — «сапоги (мн. ч.) → сапог (ед. ч.)».
+   Род узнаём по одному предмету, как у готового слова в единственном числе */
+function drawSg(hidden) {
+  const q = S.q, pg = $('#page');
+  if (q && q.sgPlaying && !hidden) return null;            // идёт превращение — табличку не трогаем
+  pg.querySelectorAll('.sgnote').forEach(e => e.remove());
+  if (!q || S.mode !== 'quest' || q.stage !== 'link' || !q.rod || !q.rod.pl || (!q.sgShown && !hidden)) return null;
+  const ln = $('#r1').previousElementSibling; if (!ln) return null;
+  const cs = getComputedStyle(document.documentElement), F = parseFloat(cs.getPropertyValue('--F')), P = parseFloat(cs.getPropertyValue('--P')), b = parseFloat(cs.getPropertyValue('--b'));
+  const pcs = getComputedStyle(pg), pl = lw(gram(q.words[q.k]), q.lk.hi), sg = q.rod.sg;
+  const el = document.createElement('button'); el.className = 'sgnote' + (hidden ? ' hid' : '');
+  el.setAttribute('aria-label', `Много — ${pl}, один — ${sg}. Нажми, чтобы посмотреть ещё раз`); el.title = 'Посмотреть ещё раз';
+  const rod = !q.rphase && !hidden ? `, ${ROD[q.rod.g].l}` : '';   // род узнали — пишем его у слова в ед. ч.
+  el.innerHTML = `<span class="sgin"><span class="sgw many">${esc(pl)}</span><span class="sgl">мн. ч.</span><span class="sga">→</span><span class="sgw one">${esc(sg)}</span><span class="sgl">ед. ч.${rod}</span></span>`;
+  el.style.left = pcs.paddingLeft; el.style.right = pcs.paddingRight; el.style.top = ln.offsetTop + 'px'; el.style.height = P + 'px';
+  pg.appendChild(el);
+  const avail = pg.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) - 8, inn = el.firstChild;
+  let f = 0.95 * F; el.style.fontSize = f + 'px';
+  const w = inn.getBoundingClientRect().width; if (w > avail) { f *= avail / w; el.style.fontSize = f + 'px'; }
+  inn.style.lineHeight = f + 'px'; el.querySelectorAll('.sgw').forEach(x => x.style.lineHeight = f + 'px');
+  inn.style.transform = `translateY(${P - 2 - b * f / F}px)`;   // буквы стоят на строке тетради
+  return el;
+}
+async function sgPlay(first) {
+  const q = S.q, pg = $('#page'); if (!q || !q.rod || !q.rod.pl) return;
+  const run = ++q.sgRun, pl = lw(gram(q.words[q.k]), q.lk.hi), sg = q.rod.sg;
+  const alive = () => S.mode === 'quest' && q === S.q && run === q.sgRun && q.stage === 'link';
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const finish = () => {
+    if (run !== q.sgRun) return;
+    q.sgPlaying = false; pg.querySelectorAll('.sgfly').forEach(e => e.remove());
+    if (!alive()) return;
+    if (first) { q.sgShown = true; renderQuest(); say(`Много — ${pl}, один — ${sg}. Теперь подставь к слову «${sg}» слова-помощники: он, мой — она, моя — оно, моё. Какие подходят?`); }
+    else drawSg();
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !pg.animate) return finish();
+  q.sgPlaying = true;
+  try {
+    if (first) { await wait(700); if (!alive()) return finish(); }
+    const el = drawSg(true); if (!el) return finish();
+    const [wMany, lMany, arr, wOne, lOne] = el.firstChild.children;
+    const cs = getComputedStyle(document.documentElement), F = parseFloat(cs.getPropertyValue('--F')), f = parseFloat(el.style.fontSize);
+    const pr = pg.getBoundingClientRect(), host = pg.querySelector(`.tw[data-i="${q.lk.hi}"]`), hr = host ? host.getBoundingClientRect() : wMany.getBoundingClientRect();
+    const tm = wMany.getBoundingClientRect(), x0 = hr.left - pr.left, y0 = hr.top - pr.top, x1 = tm.left - pr.left, y1 = tm.top - pr.top, k = f / F;
+    /* 1. слово вылетает из предложения */
+    const fly = document.createElement('span'); fly.className = 'sgfly'; fly.textContent = pl; fly.style.font = `400 ${F}px/${F}px Propisi`; pg.appendChild(fly);
+    sfx('whoosh');
+    if (host) host.animate([{ background: 'rgba(255,214,60,0)' }, { background: 'rgba(255,214,60,.65)' }, { background: 'rgba(255,214,60,0)' }], { duration: 900 });
+    await fly.animate([
+      { transform: `translate(${x0}px,${y0}px) scale(1)` },
+      { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 0.7 * F}px) scale(1.15) rotate(-4deg)`, offset: 0.45 },
+      { transform: `translate(${x1}px,${y1}px) scale(${k})` }], { duration: 950, easing: 'cubic-bezier(.35,.1,.3,1)', fill: 'forwards' }).finished;
+    if (!alive()) return finish();
+    fly.remove(); wMany.style.visibility = lMany.style.visibility = 'visible';
+    lMany.animate([{ opacity: 0, transform: 'translateY(-.4em)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
+    /* 2. стрелка — ставим в единственное число */
+    arr.style.visibility = 'visible';
+    await arr.animate([{ opacity: 0, transform: 'translateX(-.6em)' }, { opacity: 1, transform: 'none' }], { duration: 350, fill: 'forwards' }).finished;
+    if (!alive()) return finish();
+    /* 3. копия слова едет вправо, лишнее окончание отваливается, появляется новое */
+    let c = 0; while (c < pl.length && c < sg.length && pl[c] === sg[c]) c++;
+    const fly2 = document.createElement('span'); fly2.className = 'sgfly';
+    fly2.innerHTML = `${esc(pl.slice(0, c))}<span class="old">${esc(pl.slice(c))}</span><span class="new"></span>`;
+    fly2.style.font = `400 ${f}px/${f}px Propisi`; pg.appendChild(fly2);
+    const to = wOne.getBoundingClientRect();
+    sfx('whoosh');
+    await fly2.animate([{ transform: `translate(${x1}px,${y1}px)` }, { transform: `translate(${to.left - pr.left}px,${to.top - pr.top}px)` }], { duration: 600, easing: 'ease-in-out', fill: 'forwards' }).finished;
+    if (!alive()) return finish();
+    const old = fly2.querySelector('.old'), nw = fly2.querySelector('.new');
+    if (old.textContent) {
+      await wait(250); sfx('plop');
+      await old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(.2em) rotate(8deg)', opacity: 1, offset: 0.3 }, { transform: 'translateY(1.1em) rotate(35deg)', opacity: 0 }], { duration: 650, easing: 'ease-in', fill: 'forwards' }).finished;
+      old.style.display = 'none';
+    }
+    if (sg.slice(c)) { nw.textContent = sg.slice(c); await nw.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420 }).finished; }
+    if (!alive()) return finish();
+    fly2.remove(); wOne.style.visibility = lOne.style.visibility = 'visible'; beep(true);
+    wOne.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 350 });
+    lOne.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.2)', offset: 0.6 }, { opacity: 1, transform: 'none' }], { duration: 400 });
+    await wait(first ? 900 : 300);
+  } catch (e) {}
+  finish();
+}
 /* дуга от главного слова к зависимому с вопросом, как в тетради */
 function drawArc() {
   const q = S.q, pg = $('#page'); pg.querySelectorAll('.arc').forEach(e => e.remove());
@@ -1396,20 +1506,35 @@ function drawArc() {
   const pr = pg.getBoundingClientRect(), hr = h.getBoundingClientRect(), dr = d.getBoundingClientRect(), rt = d.closest('.ln').getBoundingClientRect().top - pr.top, k = hr.height / F;
   const left = dr.left < hr.left, hw = hr.right - hr.left;
   /* дуга начинается у края главного слова со стороны зависимого, помета рода — над другим краем */
-  const x1 = (q.rod ? (left ? hr.left + 0.3 * hw : hr.right - 0.3 * hw) : (hr.left + hr.right) / 2) - pr.left, x2 = (dr.left + dr.right) / 2 - pr.left, y = dr.top - pr.top + (b - xh) * k - 0.05 * F;
+  const rodOn = q.rod && !(q.rphase && q.rod.pl && !q.sgShown);   /* у слова во мн. ч. помета появляется, когда его уже поставили в ед. ч. */
+  const x1 = (rodOn ? (left ? hr.left + Math.min(0.3 * hw, 0.3 * F) : hr.right - Math.min(0.3 * hw, 0.3 * F)) : (hr.left + hr.right) / 2) - pr.left, x2 = (dr.left + dr.right) / 2 - pr.left, y = dr.top - pr.top + (b - xh) * k - 0.05 * F;
   const top = Math.max(rt + 0.32 * P, y - 0.2 * P - 0.12 * Math.abs(x2 - x1)), cy = 2 * top - y, mx = (x1 + x2) / 2;
   const bad = !q.ldone && q.lwrong !== null, col = q.ldone ? '#13a256' : bad ? '#e8364f' : '#e08a00', sw = Math.max(2.5, 0.03 * F), lab = q.ldone ? `${q.lk.q}?` : bad ? `${q.lopts[q.lwrong].q}?` : '?';
   const halo = `stroke="#fffdf6" stroke-width="${0.08 * F}" paint-order="stroke" stroke-linejoin="round"`;
   let out = '';
-  if (q.rod) {
+  if (rodOn) {
     const rb = q.rwrong !== null, rl = q.rphase ? (rb ? ROD[q.ropts[q.rwrong].g].l : '?') : (q.rod.pl ? `${ROD[q.rod.g].l}, мн. ч.` : ROD[q.rod.g].l);
-    const rc = q.rphase ? (rb ? '#e8364f' : '#e08a00') : 'var(--pen)', rx = Math.min(pr.width - 8, (left ? hr.right : hr.left) - pr.left);
-    out += `<text class="${rb ? 'er' : ''}" x="${rx}" y="${rt + 0.33 * P}" text-anchor="${left ? 'end' : 'start'}" font-family="Propisi" font-size="${0.4 * F}" fill="${rc}" ${halo}>${esc(rl)}</text>`;
+    const rc = q.rphase ? (rb ? '#e8364f' : '#e08a00') : 'var(--pen)', rx = left ? x1 + 0.18 * F : x1 - 0.18 * F;   // помета — по другую сторону от начала дуги, дуга её не перечёркивает
+    out += `<text class="rod${rb ? ' er' : ''}" x="${rx}" y="${rt + 0.5 * P}" text-anchor="${left ? 'start' : 'end'}" font-family="Propisi" font-size="${0.46 * F}" fill="${rc}" ${halo}>${esc(rl)}</text>`;
   }
   if (!q.rphase) out = `<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>
     <path d="M${x1} ${y}Q${mx} ${cy} ${x2} ${y}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" marker-end="url(#ah)"/>
-    <text class="${bad ? 'er' : ''}" x="${mx}" y="${top + 0.08 * F}" text-anchor="middle" font-family="Propisi" font-size="${0.46 * F}" fill="${col}" ${halo}>${esc(lab)}</text>` + out;
+    <text class="qn${bad ? ' er' : ''}" x="${mx}" y="${top + 0.08 * F}" text-anchor="middle" font-family="Propisi" font-size="${0.46 * F}" fill="${col}" ${halo}>${esc(lab)}</text>` + out;
   pg.insertAdjacentHTML('beforeend', `<svg class="arc" width="${pr.width}" height="${P * 1.2}" viewBox="0 0 ${pr.width} ${P * 1.2}" aria-hidden="true">${out}</svg>`);
+  /* вопрос над дугой не должен наезжать на помету рода: сдвигаем его в сторону поясняющего слова */
+  const svg = pg.lastElementChild, tq = svg.querySelector('text.qn'), tr = svg.querySelector('text.rod');
+  if (tr) {   /* помета не выходит за край листа: сначала чуть мельче, потом сдвигаем */
+    let c = tr.getBBox(); const over = left ? c.x + c.width - (pr.width - 4) : 4 - c.x;
+    if (over > 0) { const fs = Math.max(0.34 * F, 0.46 * F * (c.width - over) / c.width); tr.setAttribute('font-size', fs); c = tr.getBBox();
+      if (left && c.x + c.width > pr.width - 4) tr.setAttribute('x', pr.width - 4 - c.width); if (!left && c.x < 4) tr.setAttribute('x', 4 + c.width); }
+  }
+  if (tq && tr) {
+    const a = tq.getBBox(), c = tr.getBBox(), gap = 0.12 * F;
+    if (a.y < c.y + c.height && c.y < a.y + a.height && a.x < c.x + c.width + gap && c.x < a.x + a.width + gap) {
+      const nx = left ? c.x - gap - a.width / 2 : c.x + c.width + gap + a.width / 2;
+      tq.setAttribute('x', Math.max(a.width / 2 + 4, Math.min(pr.width - a.width / 2 - 4, nx)));
+    }
+  }
 }
 const builtText = q => q.placed.map((t, k) => t + q.ftok[k].tail).join(' ');
 function startFinal() {
@@ -1468,6 +1593,7 @@ document.addEventListener('click', e => {
     if (b.dataset.f !== undefined) return qFinal(+b.dataset.f);
     if (b.dataset.lq !== undefined) return qLink(+b.dataset.lq);
     if (b.dataset.rq !== undefined) return qRod(+b.dataset.rq);
+    if (b.classList.contains('sgnote')) return S.q.sgPlaying ? undefined : sgPlay(false);
     if (b.id === 'qstep3') return startLink();
     if (b.id === 'qerase') { S.q.erasing = !S.q.erasing; b.setAttribute('aria-pressed', S.q.erasing); document.body.classList.toggle('erasing', S.q.erasing); return say(S.q.erasing ? 'Ластик в руке! Нажми на ошибку, чтобы стереть её.' : 'Ластик положили.'); }
     if (b.dataset.pen) { S.q.pencil = b.dataset.pen; document.querySelectorAll('.pen').forEach(x => x.setAttribute('aria-pressed', x.dataset.pen === S.q.pencil)); return say(S.q.pencil === 's' ? 'Карандаш «Подлежащее»: нажми на слово, которое показывает, о ком или о чём говорится в предложении. Оно отвечает на вопрос кто? или что?' : 'Карандаш «Сказуемое»: нажми на слово, которое показывает, что говорится о подлежащем. Оно отвечает на вопрос что делает? или что сделал?'); }
@@ -1519,9 +1645,8 @@ function fillSel() {
 }
 sel.addEventListener('change', () => { if (S.mode === 'quest') S.qtheme = sel.value; else S.topic = sel.value; makeRound(); });
 
-window.claude?.hot?.snapshot?.(() => ({ mode: S.mode, topic: S.topic, sound: S.sound }));
 const start = d => { if (d && d.mode) { S.mode = d.mode; S.topic = d.topic || 'all'; S.sound = d.sound !== false; $('#snd').setAttribute('aria-pressed', S.sound); } makeRound(); };
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+start({});
 }
 
 </script>
