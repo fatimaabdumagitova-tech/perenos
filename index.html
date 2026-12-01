@@ -44,9 +44,9 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .task{display:flex;flex-direction:column;gap:10px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
 /* текст заданий — крупно и жирно: на доске его должно быть видно с последней парты */
-.prompt{font-size:clamp(22px,2.15vw,44px);font-weight:900;margin:0;line-height:1.2}
-.prog{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft);white-space:nowrap;font-size:clamp(17px,1.35vw,26px)}
-.dots{display:flex;gap:5px}.dot{width:clamp(14px,1vw,20px);height:clamp(14px,1vw,20px);border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.prompt{font-size:clamp(24px,2.15vw,86px);font-weight:900;margin:0;line-height:1.2}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--soft);white-space:nowrap;font-size:clamp(18px,1.35vw,54px)}
+.dots{display:flex;gap:5px}.dot{width:clamp(14px,1vw,40px);height:clamp(14px,1vw,40px);border-radius:50%;border:2px solid var(--line);background:var(--panel)}
 .dot.cur{border-color:var(--blue)}.dot.ok{background:var(--green);border-color:var(--green)}.dot.no{background:var(--red);border-color:var(--red)}.dot.fix{background:#f2a516;border-color:#f2a516}
 /* тетрадный лист: узкая линейка (рабочая строка + межстрочье 1:2); поля с внешней стороны — справа:
    строку дописываем до красной черты, на поля не заходим — здесь и переносим слово */
@@ -58,7 +58,8 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .page:not(.qpage) #tail{display:none}
 /* квест, шаги 2–3: предложение пишем ниже — до него легко дотянуться у доски и есть место подчеркнуть основу */
 #s0{margin-top:var(--off,0px)}
-.page.basis #r1,.page.basis #r2,.page.basis #tail{display:none}
+.page.tight #s2+.ln{display:none}
+.page.basis #r1,.page.basis #r2,.page.basis #tail,.page.notail #tail{display:none}
 .ln,.card,.mnote{-webkit-text-stroke:.026em currentColor}.stamp{-webkit-text-stroke:0}
 .ln{height:var(--P);font:400 var(--F)/var(--F) "Propisi",cursive;white-space:nowrap;position:relative}
 .ln>*{transform:translateY(var(--pt))}
@@ -68,6 +69,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .pre{display:inline-block}.ind{display:inline-block}
 .sc{display:inline-flex;align-items:flex-start;white-space:nowrap}.sc>*{flex:none}
 .hy{display:inline-block;position:relative;width:.34em;height:var(--F)}.hy::after{content:"";position:absolute;left:.06em;width:.22em;top:calc(var(--b) - var(--xh)*.52);height:max(4px,.06em);border-radius:3px;background:var(--pen)}
+.pre .hy{height:0}.pre .hy::after{top:calc(var(--xh)*-.52 - max(2px,.03em))}
 .hy.ok::after{background:var(--ok)}.hy.bad::after{background:var(--bad)}
 .new{animation:write .6s ease-out}@keyframes write{from{opacity:0;transform:translateX(-.3em)}}
 .ctr>*,.rgt>*{flex:none}
@@ -88,13 +90,13 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .gap.bad{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .mark{font-family:"Propisi",cursive;color:var(--vred);font-size:.62em;margin-left:.3em;display:inline-block}
-.fb{min-height:64px;font-size:clamp(18px,1.5vw,30px);font-weight:800;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.badge{display:inline-block;font-weight:900;font-size:clamp(19px,1.6vw,32px);color:var(--on);border-radius:12px;padding:3px 14px;transform:rotate(-2deg)}
+.fb{min-height:64px;font-size:clamp(18px,1.5vw,60px);font-weight:800;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.badge{display:inline-block;font-weight:900;font-size:clamp(19px,1.6vw,64px);color:var(--on);border-radius:12px;padding:3px 14px;transform:rotate(-2deg)}
 .badge.ok{background:var(--green)}.badge.no{background:var(--red)}
 .fb ul{margin:0;padding-left:20px}
-.ans{font-weight:800}.ans b{color:var(--blue);font-size:clamp(22px,2vw,40px);font-weight:900}
+.ans{font-weight:800}.ans b{color:var(--blue);font-size:clamp(22px,2vw,80px);font-weight:900}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:900;padding:0 22px;font-size:clamp(18px,1.5vw,30px)}
+.btn{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:900;padding:0 22px;font-size:clamp(19px,1.5vw,60px)}
 .btn.main{background:var(--yel);border-color:var(--yel2);color:#1b1b1b;box-shadow:0 3px 0 var(--yel2)}
 .btn.main:active{transform:translateY(2px);box-shadow:none}
 .btn.yes{background:var(--green);border-color:var(--green);color:var(--on)}.btn.no{background:var(--red);border-color:var(--red);color:var(--on)}
@@ -110,7 +112,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .stars{display:flex;gap:6px}.stars svg{width:44px;height:44px}
 @media(max-width:1500px){.tl{display:none}.cover{gap:10px 12px;padding:10px max(2vw,12px)}.label{padding:6px 14px}.label h1{font-size:26px}.label p{display:none}.tab{padding:8px 9px;font-size:15px}select{max-width:210px}.topic{gap:6px}}
 @media(max-width:1300px) and (min-width:601px){select{max-width:175px}.tab{padding:8px 7px;font-size:14px}}
-@media(max-width:1100px) and (min-width:601px){.label{padding:5px 10px}.label h1{font-size:20px}.tab{padding:7px 6px;font-size:13px}.icon{width:40px;height:40px}}
+@media(max-width:1100px) and (min-width:601px){.label{padding:5px 10px}.label h1{font-size:20px}.tab{padding:7px 6px;font-size:13px}select{max-width:130px;font-size:14px;padding:0 4px}.cover{gap:8px}.tab{padding:7px 5px;font-size:12.5px}.label h1{font-size:18px}.icons .ib{width:38px;height:38px}.icons{gap:6px}}
 @media(max-width:600px){.page{--mg:30px;padding-left:8px}.prompt{font-size:19px}.bubble,.fb,.btn,.pen{font-size:17px}.icons{margin-left:0}.tab{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.gap.bad,.new{animation:none}.rule{transition:none}}
 
@@ -128,7 +130,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .card.gone{visibility:hidden}
 @keyframes shk{20%{translate:-8px 0}40%{translate:8px 0}60%{translate:-5px 0}80%{translate:5px 0}}
 .stamp{position:absolute;right:-.2em;top:-.1em;font:900 .32em/1 Nunito,sans-serif;color:#0f8a45;border:.12em solid #0f8a45;border-radius:50%;padding:.55em .35em;transform:rotate(-14deg);background:rgba(255,255,255,.75);animation:stampIn .35s ease-out}
-.pstamp{position:absolute;right:5%;bottom:12%;font:900 clamp(22px,2vw,40px)/1.1 Nunito,sans-serif;color:#0f8a45;border:4px solid #0f8a45;border-radius:14px;padding:6px 12px;transform:rotate(-8deg);background:rgba(255,255,255,.8);animation:stampIn .35s ease-out;z-index:3;text-align:center}
+.pstamp{position:absolute;right:5%;bottom:12%;font:900 clamp(22px,2vw,80px)/1.1 Nunito,sans-serif;color:#0f8a45;border:4px solid #0f8a45;border-radius:14px;padding:6px 12px;transform:rotate(-8deg);background:rgba(255,255,255,.8);animation:stampIn .35s ease-out;z-index:3;text-align:center}
 @keyframes stampIn{from{opacity:0;scale:2.2}}
 .mnote{position:absolute;right:calc(var(--mg,64px)/2);transform:translateX(50%);font:400 calc(var(--F)*.8)/1 "Propisi",cursive;color:var(--margin);z-index:2;animation:stampIn .3s}
 .tw{display:inline-block;position:relative;height:var(--F);border-radius:.1em}
@@ -139,7 +141,7 @@ select{font:700 17px Nunito,system-ui,sans-serif;min-height:46px;border-radius:1
 .tw.u1::after,.tw.u2::after{content:"";position:absolute;left:0;right:0;top:calc(var(--b) + .1em);height:max(3px,.035em);background:#3d4a66;border-radius:3px;transform-origin:left;animation:draw .45s ease-out}
 .tw.u2::after{box-shadow:0 max(6px,.07em) 0 #3d4a66}
 @keyframes draw{from{transform:scaleX(0)}}
-.pen{display:inline-flex;align-items:center;gap:10px;min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--panel);font-weight:900;padding:0 18px;font-size:clamp(18px,1.5vw,30px)}
+.pen{display:inline-flex;align-items:center;gap:10px;min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--panel);font-weight:900;padding:0 18px;font-size:clamp(19px,1.5vw,60px)}
 .pen[aria-pressed=true]{border-color:var(--yel2);background:color-mix(in srgb,var(--yel) 45%,var(--panel))}
 .pen svg{flex:none}.pen .ul{display:inline-block;flex:none;width:34px;border-top:3px solid currentColor}.pen .ul2{height:9px;border-bottom:3px solid currentColor}
 .pen.bounce,.eraser.bounce{animation:bounce .45s}
@@ -156,9 +158,9 @@ body.erasing .er{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 @keyframes rub{25%{translate:-4px 0;filter:blur(.5px)}50%{translate:4px 0;opacity:.6}75%{translate:-3px 0;filter:blur(2px)}to{opacity:0;filter:blur(4px)}}
 @keyframes bounce{30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 .helper{display:flex;align-items:flex-end;gap:12px}
-.owl{flex:none;width:clamp(52px,4.2vw,84px);height:clamp(52px,4.2vw,84px)}
+.owl{flex:none;width:clamp(52px,4.2vw,168px);height:clamp(52px,4.2vw,168px)}
 .helper[hidden]{display:none}
-.bubble{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 18px;font-weight:800;line-height:1.25;font-size:clamp(18px,1.85vw,38px)}
+.bubble{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 18px;font-weight:800;line-height:1.25;font-size:clamp(18px,1.85vw,74px)}
 .bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
 .bubble.bad{border-color:var(--red)}.bubble.good{border-color:var(--green)}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -186,15 +188,20 @@ body.erasing .er{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
    кнопки внизу: у доски ребёнку легко дотянуться */
 .side{display:contents}
 @media(min-width:900px){
-  .task{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,16.5vw,330px);grid-template-areas:"head head" "helper side" "page side";grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:10px;align-items:start}
-  .task>.head{grid-area:head}
-  .task>#helper{grid-area:helper}
+  .task{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,16.5vw,660px);grid-template-areas:"head head" "page prog" "page helper" "page side";grid-template-rows:auto auto auto 1fr;column-gap:16px;row-gap:10px;align-items:start}
+  /* счётчик заданий — в правой колонке: задание вверху занимает меньше места, лист выше */
+  .task>.head{display:contents}.task #prompt{grid-area:head}.task .prog{grid-area:prog;flex-wrap:wrap;white-space:normal;gap:6px 10px}.task .prog .dots{flex-wrap:wrap}
+  .task>#helper{grid-area:helper;flex-direction:column;align-items:flex-start;gap:6px}
+  .task>#helper .owl{width:clamp(46px,3.4vw,136px);height:clamp(46px,3.4vw,136px)}
+  .task>#helper .bubble{align-self:stretch;font-size:clamp(19px,1.4vw,56px);padding:8px 12px}
+  .task>#helper .bubble.long{font-size:clamp(18px,1.22vw,49px)}
+  .task>#helper .bubble::before{left:22px;top:-9px;bottom:auto;border:8px solid transparent;border-top:0;border-bottom-color:var(--line)}
   .task>#page,.task>#sheet{grid-area:page}
   .side{grid-area:side;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;align-self:stretch}
   .side #actions{flex-direction:column;flex-wrap:nowrap;gap:8px}
-  .side #actions .btn,.side #actions .pen{width:100%;justify-content:center;text-align:center;white-space:normal;line-height:1.15;padding:8px 10px;min-height:clamp(46px,3.7vw,74px)}
-  .side #fb{min-height:0!important;font-size:clamp(17px,1.4vw,28px);line-height:1.25}
-  .side .proof{flex-direction:column;align-items:stretch;gap:6px;font-size:clamp(15px,1.2vw,24px);line-height:1.2}
+  .side #actions .btn,.side #actions .pen{width:100%;justify-content:center;text-align:center;white-space:normal;line-height:1.15;padding:8px 10px;min-height:clamp(46px,3.7vw,148px)}
+  .side #fb{min-height:0!important;font-size:clamp(19px,1.4vw,56px);line-height:1.25}
+  .side .proof{flex-direction:column;align-items:stretch;gap:6px;font-size:clamp(15px,1.2vw,48px);line-height:1.2}
   .side .proof .chip{font-size:inherit;padding:4px 10px 4px 4px}
   .side .proof .full{display:none}.side .proof .short{display:inline}
 }
@@ -263,7 +270,7 @@ body.erasing .er{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="rule" data-r="3"><span class="rn">3</span><div><p>Слова из одного слога не переносим.</p><span class="ex">кот, мост, класс</span><small>Если слово нельзя перенести, пишем его целиком на новой строке.</small></div></div>
     <div class="rule" data-r="4"><span class="rn">4</span><div><p>Й, Ь и Ъ не отрываем от буквы перед ними.</p><span class="ex">май-ка, паль-то, подъ-езд</span><small>Нельзя: <span class="ex"><s>ма-йка</s></span>, <span class="ex"><s>пал-ьто</s></span></small></div></div>
     <div class="rule" data-r="5"><span class="rn">5</span><div><p>Двойные согласные разделяем.</p><span class="ex">кас-са, ван-на, груп-па</span></div></div>
-    <div class="rule" data-r="6"><span class="rn">6</span><div><p>Если согласных рядом несколько, переносить можно по-разному.</p><span class="ex">сес-тра, се-стра, сест-ра</span></div></div>
+    <div class="rule" data-r="6"><span class="rn">6</span><div><p>Если согласных рядом несколько, переносить можно по-разному.</p><span class="ex">сес-тра, се-стра, сест-ра</span><small>Но р, л, м, н перед согласной остаются на строке: <span class="ex">кар-ти-на, мор-ковь</span>, нельзя <span class="ex"><s>ка-ртина</s></span>.</small></div></div>
     <div class="rule" data-r="7"><span class="rn">7</span><div><p>Длинное слово можно перенести разными способами.</p><span class="ex">ко-рова, коро-ва</span></div></div>
     <div class="rdone"><button class="btn main" id="rdone" hidden>Готово</button></div>
   </dialog>
@@ -288,6 +295,10 @@ function why(word, g) {
   if (c === 'ь' || c === 'ъ') return 'soft';
   if (c === 'й') return 'yot';
   if (isV(c) && isC(p) && p !== 'й') return 'syllable';
+  /* по слогам, как учат в школе: р, л, м, н перед другой согласной остаются в слоге с гласной — кар-ти-на, мор-ковь, зем-ля-ни-ка */
+  if (isV(p) && 'рлмн'.includes(c) && isC(R[1])) return 'sonor';
+  /* слова со школьным вариантом переноса: порт-фель, про-грам-ма */
+  if (typeof PREF !== 'undefined' && PREF[w] && !prefGaps(w).includes(g)) return 'pref';
   // группа согласных между гласными, в которой стоит разрыв
   let a = g - 1; while (a >= 0 && !isV(w[a])) a--;
   let b = g; while (b < w.length && !isV(w[b])) b++;
@@ -375,6 +386,8 @@ const MSG = {
   double: ['Двойные согласные разделяем: одна остаётся, другая переносится — кас-са.', 5],
   twoInRegion: ['Между двумя чёрточками должен остаться целый слог с гласной.', 1],
   missing: ['Здесь тоже можно перенести — отмечено оранжевым.', 1],
+  sonor: ['Переносим по слогам: буквы р, л, м, н остаются на строке вместе с гласной перед ними — кар-ти-на, мор-ковь.', 1],
+  pref: ['Это слово переносим по слогам: порт-фель, про-грам-ма.', 1],
 };
 
 /* ---- словарь ---- */
@@ -571,7 +584,7 @@ function makeRound() {
   if (S.mode === 'err') {
     const extra = t === 'one' ? words(NOPE) : t === 'all' ? shuffle(words(NOPE)).slice(0, 5) : [];
     S.tasks = shuffle(shuffle([...p, ...extra].filter(w => canMove(w) || wrongGaps(w).length)).slice(0, N).map((w, k) => {
-      if (canMove(w) && k % 2 === 0) return { w, g: pick(singles(w)), good: true };
+      if (canMove(w) && k % 2 === 0) return { w, g: Math.random() < 0.75 ? pick(mainGaps(w)) : pick(singles(w)), good: true };
       let wr = wrongGaps(w); const pref = wr.filter(([, r]) => (PREFER[t] || []).includes(r));
       if (pref.length) wr = pref;
       if (!wr.length) return { w, g: pick(singles(w)), good: true };
@@ -631,10 +644,76 @@ function roomOf(w) {
   /* «Найди ошибку»: перенос ученика доходит до полей; места хватает и для исправления — предложение не сдвигается */
   if (S.mode === 'err' && T && T.g !== undefined) return Math.max(part(T.g), !T.good && canMove(w) ? part(fixGap(w, T.g)) : 0);
   if (st.state === 'err') return Math.max(part(st.g), lp ? measure(lp) + HY + 6 : 0);
-  return lp ? measure(lp) + HY + 6 : 0.6 * measure(w);
+  return lp ? measure(lp) + HY + 6 : 0.35 * measure(w);       // слово не переносится: до полей остаётся место, но меньше слова
 }
 /* ближайшее к ошибке место, где переносить можно */
 const fixGap = (w, g) => singles(w).reduce((a, x) => Math.abs(x - g) < Math.abs(a - g) || (Math.abs(x - g) === Math.abs(a - g) && x > a) ? x : a);
+/* где можно перенести обычное слово предложения: по школьному варианту (кош-ка, яр-ко, ко-рова),
+   а у слова с приставкой — не отрывая согласную от корня: при-слала, на-чнётся, по-явилась (не прис-лала, нач-нётся) */
+const PREFIXES = ['пере', 'пред', 'при', 'пре', 'про', 'раз', 'рас', 'под', 'над', 'без', 'бес', 'вы', 'за', 'на', 'по', 'до', 'от', 'об', 'из', 'ис', 'вз', 'вс'];
+function hyGaps(b) {
+  const w = b.toLowerCase(), ok = singles(w), p = PREFIXES.find(x => w.startsWith(x) && w.length > x.length + 2), pl = p ? p.length : 0;
+  const torn = g => { const t = w.slice(pl, g); return g > pl && (t.length === 1 || ![...t].some(isV)); };   // кусок корня остался бы у приставки
+  const gs = mainGaps(w).map(g => pl && ok.includes(pl) && torn(g) ? pl : g);
+  /* только бесспорные места: ко-рова, чай-ка, паль-то, кас-са, яр-ко, тём-ный, кош-ка, лод-ка и граница приставки.
+     Спорные стечения согласных (сес-тра, вош-ла, празд-ничном) не делим — такое слово пишем с новой строки целиком */
+  const clear = g => { const l = w[g - 1], r = w[g]; return g === pl || (isV(l) && !isV(r) && isV(w[g + 1] || '')) || 'йьъ'.includes(l) || l === r || ('рлмн'.includes(l) && !isV(r)) || (!isV(l) && r === 'к' && isV(w[g + 1] || '')); };
+  return [...new Set(gs)].filter(g => ok.includes(g) && clear(g)).sort((a, c) => a - c);
+}
+/* слова предложения перед словом-заданием: b — буквы слова, tail — знаки после него, gs — где слово можно перенести */
+function flowToks(pl) {
+  const w = S.tasks[S.i].w, T = S.sent.words ? gram(w) : null;
+  const raw = T ? T.slice(0, -1).map(x => [x.t, x.tail]) : (pl.pre ? pl.pre.split(' ') : []).map(x => { const m = /^(.*?)([^а-яё]*)$/i.exec(x); return [m[1], m[2]]; });
+  return raw.map(([b, tail]) => ({ b, tail, gs: /^[а-яё]{4,}$/i.test(b) ? hyGaps(b) : [] }));
+}
+/* предложение пишем, как в тетради: строка за строкой, буквы одного размера во всех заданиях (Ft).
+   Слово, которое не помещается в конце строки, переносим по правилам или пишем с новой строки.
+   Подбираем раскладку так, чтобы слово-задание пришлось на конец строки: часть с чёрточкой помещается до полей, всё слово — нет */
+function flowSentence(pl, avail, cap, base, Ft) {
+  const w = S.tasks[S.i].w, sp = pl.sp, toks = flowToks(pl), n = toks.length;
+  if (!n) return null;
+  const memo = new Map(), m = t => { let v = memo.get(t); if (v === undefined) memo.set(t, v = measure(t)); return v; };
+  const full = toks.map(t => m(t.b + t.tail));
+  /* всё слово не помещается: в заданиях со словом за полями оно заметно заходит за красную черту; в «Найди ошибку» — просто не помещается */
+  const Rmin = pl.R, Rmax = Math.max(Rmin + 1, measure(w) - (S.mode === 'err' ? 6 : 24));
+  const layouts = (V, I0) => {
+    const out = [];
+    /* rag — сколько пустого места осталось в концах строк: большая дыра у полей некрасива, тогда лучше перенести слово */
+    const go = (i, g0, x, lines, cur, hy, rag) => {
+      if (lines.length > 5) return;
+      if (i === n) { out.push({ lines: [...lines, cur], x, hy, rag }); return; }
+      const t = toks[i], wi = g0 ? m(t.b.slice(g0) + t.tail) : full[i], gap = cur.length ? sp : 0;
+      if (x + gap + wi <= V) return go(i + 1, 0, x + gap + wi, lines, [...cur, { i, a: g0, z: t.b.length }], hy, rag);
+      if (!cur.length) return;                                            // слово длиннее строки
+      go(i, g0, 0, [...lines, cur], [], hy, rag + V - x);                 // с новой строки
+      if (!g0) {                                                           // или переносим: часть — до полей, остальное — на новой строке
+        const g = t.gs.filter(g => x + gap + m(t.b.slice(0, g)) + HY <= V).pop();
+        if (g) go(i, g, 0, [...lines, [...cur, { i, a: 0, z: g, h: true }]], [], hy + 1, rag + V - (x + gap + m(t.b.slice(0, g)) + HY));
+      }
+    };
+    go(0, 0, I0, [], [], 0, 0);
+    return out;
+  };
+  let best = null;
+  const hi = Math.min(Ft * 1.3, cap(base)), lo = 40;          // мельче общего размера — только если иначе не помещается по высоте
+  for (let f = hi; f >= lo; f *= 0.995) {
+    const dev = f < Ft ? Math.log(Ft / f) : 0.5 * Math.log(f / Ft);   // мельче общего размера — плохо, чуть крупнее — почти не страшно
+    if (best && f < Ft && dev >= best.s) break;
+    const V = 100 * avail / f - 10;
+    for (const I0 of [90, 75, 105, 60, 120, 140, 160, 180]) {          // красная строка — от одной до трёх букв, как в тетради
+      for (const L of layouts(V, I0)) {
+        /* по высоте: предложение, пустая строка и строки ответа; если не хватает — без пустой строки (кроме квеста) */
+        const K = L.lines.length, tight = f > cap(base + K - 0.6); if (tight && (S.mode === 'quest' || K < 2 || f > cap(base + K - 1.6))) continue;   // +0,4 строки — хвосты букв в нижней строке
+        const last = L.lines[K - 1], gaps = last.length, e = V - L.x - sp;
+        const mm = Math.min(6, (Rmax - Rmin) / 2), ex = e > Rmax - mm ? (e - Rmax + mm) / gaps : e < Rmin + mm ? -(Rmin + mm - e) / gaps : 0;
+        if (ex > 0.35 * sp || ex < -0.3 * sp) continue;                   // пробелы почти обычные
+        const sc = dev + 0.03 * L.hy + 0.00025 * L.rag + 0.002 * Math.abs(I0 - 90) / 15 + (I0 > 120 ? 0.01 : 0) + 0.08 * Math.abs(ex) / sp + (tight ? 0.02 : 0);
+        if (!best || sc < best.s) best = { F: f, K, lines: L.lines, I0, ex, s: sc, toks, tight };
+      }
+    }
+  }
+  return best;
+}
 /* предложение на нескольких строках: слова идут по строкам, как пишет ребёнок (первая строка — с красной строки).
    Подбираем размер букв так, чтобы слово для переноса пришлось на конец строки:
    часть с чёрточкой помещается до полей, а всё слово — нет */
@@ -686,6 +765,10 @@ function drawSentence(pl, avail, k, q, P, b, lay) {
   const ub = i => S.q && S.q.bad && S.q.bad.i === i ? (S.q.bad.k === 's' ? ' u1' : ' u2') + ' ub er' : '';
   const uc = i => (S.q && S.q.u ? (S.q.u.s === i ? ' u1' : S.q.u.p === i ? ' u2' : '') : '') + ub(i) + (lk ? (i === lk.hi ? ' lh' : i === lk.di && !S.q.rphase ? ' ld' : '') : '');
   const toks = T ? T.slice(0, -1).map((x, i) => `<span class="tw${uc(i)}" data-i="${i}">${esc(x.t)}</span>${esc(x.tail)}`) : pl.pre ? pl.pre.split(' ').map(esc) : [];
+  /* кусок слова в строке: целиком или часть до/после переноса */
+  const seg = g => { const t = lay.toks[g.i], txt = esc(t.b.slice(g.a, g.z)) ;
+    return (T ? `<span class="tw${uc(g.i)}" data-i="${g.i}">${txt}</span>` : txt) + (g.z === t.b.length ? esc(t.tail) : '') + (g.h ? '<span class="hy"></span>' : ''); };
+  const line = l => l.map(seg).join(' ');
   if (pl.build) {
     s1.classList.remove('full'); s2.innerHTML = '';
     s1.innerHTML = `<span class="sc" style="transform:translateY(${P - 2 - b}px) scale(${q});transform-origin:0 ${b}px"><span class="ind" style="width:${k * 40}px"></span><span class="pre">${pl.preHTML}</span>${pl.wrong ? `${pl.pre ? ' ' : ''}<span class="fw er">${esc(pl.wrong)}</span>` : ''}</span>`;
@@ -696,9 +779,9 @@ function drawSentence(pl, avail, k, q, P, b, lay) {
   let head;
   if (lay) {
     /* начало предложения — на строках выше, последняя строка доходит до полей */
-    const last = lay.rows[lay.rows.length - 1];
-    s0.innerHTML = lay.rows.slice(0, -1).map((r, li) => `<div class="ln sl">${wrap((li === 0 ? `<span class="ind" style="width:${k * lay.I0}px"></span>` : '') + `<span class="pre">${toks.slice(r[0], r[1]).join(' ')}</span>`)}</div>`).join('');
-    head = `<span class="pre" style="word-spacing:${k * lay.ex}px">${toks.slice(last[0], last[1]).join(' ')}</span><span class="sp" style="width:${k * (pl.sp + lay.ex)}px"></span>`;
+    const L = lay.lines, K = L.length;
+    s0.innerHTML = L.slice(0, -1).map((l, li) => `<div class="ln sl">${wrap((li === 0 ? `<span class="ind" style="width:${k * lay.I0}px"></span>` : '') + `<span class="pre">${line(l)}</span>`)}</div>`).join('');
+    head = (K === 1 ? `<span class="ind" style="width:${k * lay.I0}px"></span>` : '') + `<span class="pre" style="word-spacing:${k * lay.ex}px">${line(L[K - 1])}</span><span class="sp" style="width:${k * (pl.sp + lay.ex)}px"></span>`;
   } else head = `<span class="ind" style="width:${Math.max(0, vw - k * pl.W)}px"></span><span class="pre">${toks.join(' ')}</span><span class="sp" style="width:${k * pl.sp}px"></span>`;
   s1.classList.toggle('full', st.state === 'ghost');
   let a = head, c = '';
@@ -729,24 +812,22 @@ function fit() {
   const side = getComputedStyle($('.task')).display === 'grid';
   const over = pg.getBoundingClientRect().top + window.scrollY + (side ? 0 : (qm ? (S.q && S.q.stage === 'win' ? 100 : 0) : 64) + 60 + 2 * 10) + 30;
   /* размер букв, при котором n строк листа помещаются на экране */
-  const base = qm ? 6 : 5, cap = n => Math.max(24, Math.min(170, 100 * avail / need, Math.max(52, (window.innerHeight - over) / (n * 0.98))));
-  pg.classList.toggle('qpage', qm);
+  const notail = qm && S.q && ['cards', 'basis', 'link'].includes(S.q.stage), base = qm && !notail ? 6 : 5, cap = n => Math.max(24, Math.min(320, 100 * avail / need, Math.max(52, (window.innerHeight - over) / (n * 0.98))));
+  pg.classList.toggle('qpage', qm); pg.classList.toggle('notail', !!notail); pg.classList.remove('tight');
+  const Ft = uniformF(avail, need);   // общий размер букв для всех заданий
   let F = cap(base), pl = null, q = 1, lay = null;
   if (S.sent) {
     pl = planSentence();
     const F1 = 100 * avail / (pl.W + 40);              // при таком размере предложение помещается в одну строку (40 — запас на красную строку)
-    if (!pl.build && F1 < F) {
-      /* длинное предложение не сжимаем, а пишем дальше на следующей строке — как в тетради */
-      lay = wrapSentence(pl, avail, cap, base);
-      if (lay && lay.F > F1 * 1.08) F = lay.F; else lay = null;
-    }
-    if (!lay) { F = Math.min(F, Math.max(F1, 46)); q = Math.min(1, F1 / F); }   // в одну строку; если совсем не помещается — мельче
+    if (!pl.build) lay = flowSentence(pl, avail, cap, base, Ft);
+    if (lay) F = lay.F;
+    else { F = Math.min(F, Math.max(F1, 46)); q = Math.min(1, F1 / F); }   // запасной вариант: в одну строку; если совсем не помещается — мельче
   }
   const k = F / 100, b = b100 * k, xh = 0.327 * F, P = Math.round(0.98 * F);
   root.style.setProperty('--F', F + 'px'); root.style.setProperty('--P', P + 'px'); root.style.setProperty('--b', b + 'px');
   root.style.setProperty('--xh', xh + 'px'); root.style.setProperty('--pt', (P - 2 - b) + 'px');
   drawSentence(pl, avail, k, q, P, b, lay);
-  pg.style.setProperty('--s0h', (lay ? (lay.K - 1) * P : 0) + 'px');
+  pg.style.setProperty('--s0h', (lay ? (lay.K - 1) * P : 0) + 'px'); pg.classList.toggle('tight', !!(lay && lay.tight));
   lowerSentence(pg, avail, P);
   if (S.mode === 'quest' && S.q) {
     let cf = F * 0.8;
@@ -759,6 +840,14 @@ function fit() {
   }
   document.querySelectorAll('.ctr>span').forEach(x => { x.style.transform = ''; const q = avail / x.getBoundingClientRect().width; x.style.transform = `translateY(${P - 2 - b}px)` + (q < 1 ? ` scale(${q})` : ''); });
   fillPage();
+}
+/* один размер букв для всех заданий на этом экране — как в «Найди ошибку»: лист вмещает предложение в 2–3 строки и строки ответа.
+   Высоту считаем без подсказки совёнка и как будто задание вверху — в две строки, чтобы размер не зависел от задания */
+function uniformF(avail, need) {
+  const side = getComputedStyle($('.task')).display === 'grid', pf = parseFloat(getComputedStyle($('#prompt')).fontSize) * 1.2;
+  const hd = side ? Math.max($('#prompt').offsetHeight, 2 * pf) : Math.max($('.task>.head').offsetHeight, 2 * pf + 28);
+  const overRef = $('.task').getBoundingClientRect().top + window.scrollY + hd + 10 + (side ? 0 : 64 + 60 + 2 * 10) + 30;
+  return Math.max(40, Math.min(320, need ? 100 * avail / need : 320, (window.innerHeight - overRef) / (6.5 * 0.98)));
 }
 /* тетрадный лист тянется на весь экран: внизу добавляем пустые строки до самых кнопок */
 function pageRoom(pg) {
@@ -784,7 +873,7 @@ function lowerSentence(pg, avail, P) {
     const Ks = $('#s0').children.length + 2, key = [st, q.k, Math.round(avail), window.innerHeight, Ks].join('|');
     if (q.offKey !== key) {
       /* запас на две строки: подсказка совёнка может стать длиннее, а лист не должен уходить за край экрана */
-      const bb = $('#helper .bubble'), lh = (bb && parseFloat(getComputedStyle(bb).lineHeight)) || 24, L = Math.floor((pageRoom(pg) - 2 * lh) / P);
+      const bb = $('#helper .bubble'), sideH = getComputedStyle($('.task')).display === 'grid', lh = sideH ? 0 : (bb && parseFloat(getComputedStyle(bb).lineHeight)) || 24, L = Math.floor((pageRoom(pg) - 2 * lh) / P);
       q.offKey = key;
       if (st === 'basis') q.off2 = Math.max(0, L - Ks - 2);                 // под предложением — строка для черт и ещё одна пустая
       q.off = st === 'basis' ? q.off2 : Math.max(0, Math.min(q.off2 || 0, L - Ks - 4));   // шаг 3: под предложением карточки
@@ -949,7 +1038,8 @@ function startSheet() {
   hl(0); rows();
   const tool = (t, name, ico) => `<button class="btn tool" data-tool="${t}" aria-pressed="${S.sheet.tool === t}">${ico}${name}</button>`;
   const rub = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h10M5.5 15.5l7-7 6 6-5.5 5.5H9z"/><path d="M12.5 8.5l3-3 6 6-3 3"/></svg>';
-  $('#actions').innerHTML = tool('pen', 'Ручка', `<i style="background:${INK.pen}"></i>`) + tool('pencil', 'Карандаш', `<i style="background:${INK.pencil}"></i>`) + tool('eraser', 'Ластик', rub) +
+  if (S.sheet.tool === 'pencil') S.sheet.tool = 'pen';
+  $('#actions').innerHTML = tool('eraser', 'Ластик', rub) +
     `<button class="btn" id="sundo">Отменить</button><button class="btn" id="sclear">Чистый лист</button><button class="btn main" id="sallrules">Все правила</button><button class="btn yes" id="sdone">Готово</button>`;
   $('#sheet').classList.toggle('rub', S.sheet.tool === 'eraser');
   $('#fb').style.minHeight = '0';              // под листом без пустого места: кнопки сразу под ним
@@ -974,7 +1064,6 @@ function pickableRules(on) {
 /* «Готово»: если правило выбрано — вылетает это правило и «Верно!» с фанфарами и конфетти */
 function sheetDone() {
   const st = S.sheet, dlg = $('#rules');
-  if (!st.strokes.length) { dlg.open && dlg.close(); return sheetProof('Сначала напиши предложение на листе, а потом докажи перенос правилом.'); }
   if (!st.rules.length) {
     if (!dlg.open) dlg.showModal();
     const h = $('#rhint'); h.classList.remove('warn'); void h.offsetWidth; h.classList.add('warn');
@@ -1021,7 +1110,7 @@ function fitSheet() {
     /* на широком экране кнопки сбоку — лист занимает всю высоту под шапкой; на узком кнопки под листом (52 — место под выбранные правила) */
     const side = getComputedStyle($('.task')).display === 'grid';
     const over = sh.getBoundingClientRect().top + window.scrollY + (side ? 0 : Math.max(52, $('#fb').offsetHeight) + $('#actions').offsetHeight + 2 * 10) + 20;
-    const availH = Math.max(260, window.innerHeight - over), P0 = Math.max(46, Math.min(120, W * 0.075, availH / 4)), n0 = Math.max(4, Math.floor(availH / P0)), P = Math.max(46, Math.min(132, availH / n0));   // строки заполняют всё место
+    const availH = Math.max(260, window.innerHeight - over), P0 = Math.max(46, Math.min(240, 0.98 * uniformF(), W * 0.12, availH / 4)), n0 = Math.max(4, Math.floor(availH / P0)), P = Math.max(46, Math.min(260, availH / n0));   // строки заполняют всё место
     st.geo = { pf: P / W, n: n0, mf: Math.max(28, Math.min(64, W * 0.06)) / W };
   }
   const g = st.geo, P = g.pf * W, F = P / 0.98, H = g.n * P, root = document.documentElement;
@@ -1125,7 +1214,7 @@ const FUN = {
 function traps(w) {
   const lw = w.toLowerCase(), n = w.length, out = [];
   for (let g = 1; g < n; g++) {
-    const r = why(lw, g); if (!r || r === 'softStay') continue;
+    const r = why(lw, g); if (!r || r === 'softStay' || r === 'sonor' || r === 'pref') continue;
     let k = r;
     if (g === 1) k = 'oneLetterL'; else if (g === n - 1) k = 'oneLetterR';
     else if (r === 'soft') k = lw[g] === 'ъ' ? 'hard' : 'soft';
@@ -1141,7 +1230,7 @@ function pickCards(w) {
 }
 const cv = t => [...t].map(c => isV(c.toLowerCase()) ? `<span class="cv">${esc(c)}</span>` : esc(c)).join('');
 const OWL = `<svg class="owl" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18 L20 6 L26 15 Q32 12 38 15 L44 6 L50 18 Q56 30 54 44 Q50 60 32 60 Q14 60 10 44 Q8 30 14 18Z" fill="#8a5a3c"/><ellipse cx="32" cy="44" rx="13" ry="13" fill="#e9c9a0"/><circle cx="23" cy="28" r="9" fill="#fff"/><circle cx="41" cy="28" r="9" fill="#fff"/><circle cx="24" cy="29" r="4.5" fill="#1d2a4a"/><circle cx="40" cy="29" r="4.5" fill="#1d2a4a"/><circle cx="25.5" cy="27.5" r="1.5" fill="#fff"/><circle cx="41.5" cy="27.5" r="1.5" fill="#fff"/><path d="M29 35 L35 35 L32 41Z" fill="#f2a530"/><path d="M22 46 q4 3 8 0 M34 46 q4 3 8 0 M28 52 q4 3 8 0" stroke="#c9a37a" stroke-width="2" fill="none"/></svg>`;
-function say(t, cls) { const el = $('#helper'), was = el.hidden, h0 = el.offsetHeight; el.hidden = false; el.innerHTML = `${OWL}<div class="bubble ${cls || ''}">${esc(t)}</div>`; if (was) fit(); else if (el.offsetHeight !== h0) fillPage(); }
+function say(t, cls) { const el = $('#helper'), was = el.hidden, h0 = el.offsetHeight; el.hidden = false; el.innerHTML = `${OWL}<div class="bubble ${cls || ''}${t.length > 140 ? ' long' : ''}">${esc(t)}</div>`; if (was) fit(); else if (el.offsetHeight !== h0) fillPage(); }
 function startQuest() {
   const th = THEMES[+S.qtheme] || pick(THEMES);
   S.q = { theme: th, words: shuffle(words(th.w)).slice(0, QN), k: 0, score: 0, log: [], erasing: false };
@@ -1389,7 +1478,7 @@ document.addEventListener('click', e => {
   }
   if (S.mode === 'sheet') {
     const st = S.sheet;
-    if (b.dataset.tool) { st.tool = b.dataset.tool; document.querySelectorAll('.tool').forEach(x => x.setAttribute('aria-pressed', x.dataset.tool === st.tool)); $('#sheet').classList.toggle('rub', st.tool === 'eraser'); return; }
+    if (b.dataset.tool) { st.tool = st.tool === 'eraser' ? 'pen' : 'eraser'; document.querySelectorAll('.tool').forEach(x => x.setAttribute('aria-pressed', x.dataset.tool === st.tool)); $('#sheet').classList.toggle('rub', st.tool === 'eraser'); return; }
     if (b.id === 'sundo') { if (st.hist.length) { const x = st.hist.pop(); st.strokes = x.s; st.geo = x.g; fitSheet(); } return; }
     if (b.id === 'sclear') { if (st.strokes.length) { pushHist(); st.strokes = []; redrawInk(); } st.rules = []; pickableRules(true); sheetProof(); return fit(); }
     if (b.id === 'sallrules') { $('#rhint').classList.remove('warn'); $('#rhint').textContent = HINT; return $('#rules').showModal(); }
