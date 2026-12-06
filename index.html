@@ -235,8 +235,8 @@ body.erasing .er{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .proof .chip b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;flex:none}
 </style>
 <script>
-/* Авторская разработка. Тренажёр работает только по ссылке автора. */
-(function(){var ok=false;try{ok=location.protocol==="https:"&&location.hostname===atob("ZmF0aW1hYWJkdW1hZ2l0b3ZhLXRlY2guZ2l0aHViLmlv")&&/^\/perenos(\/|$)/.test(location.pathname)&&window.top===window.self;}catch(e){ok=false;}
+/* Авторская разработка. Тренажёр работает по ссылке автора и файлом без интернета; копии на чужих сайтах не открываются. */
+(function(){var ok=false;try{var self=window.top===window.self;ok=self&&(location.protocol==="file:"||(location.protocol==="https:"&&location.hostname===atob("ZmF0aW1hYWJkdW1hZ2l0b3ZhLXRlY2guZ2l0aHViLmlv")&&/^\/perenos(\/|$)/.test(location.pathname)));}catch(e){ok=false;}
 if(!ok)document.documentElement.className+=" lockd";window.__own=ok;})();
 </script>
 <style id="lock-style">
@@ -269,7 +269,7 @@ html.lockd #lockScr{display:flex;position:fixed;inset:0;z-index:2147483647;align
 <div id="lockScr" role="dialog" aria-label="Тренажёр открывается только по ссылке автора"><div class="lkcard">
   <h1>Перенос слов</h1>
   <p class="lkwho">авторская разработка учителя</p>
-  <p>Этот тренажёр открывается только по ссылке автора.<br>Копирование и распространение без согласия автора запрещены.</p>
+  <p>Этот тренажёр открывается только по ссылке автора.<br>Размещать его на других сайтах и распространять без согласия автора запрещено.</p>
   <a class="lkgo" href="https://fatimaabdumagitova-tech.github.io/perenos/">Открыть тренажёр →</a><br>
   <a class="lktg" href="https://t.me/dlya_nachalnih_klassov" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"/></svg>t.me/dlya_nachalnih_klassov</a>
   <p class="lkcp">© 2026 · Все права защищены</p>
